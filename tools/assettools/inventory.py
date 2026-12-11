@@ -13,11 +13,11 @@ CODE_SUFFIXES = {
     ".c", ".cc", ".cpp", ".h", ".hh", ".hpp",
     ".rc", ".def", ".idl", ".rgs",
     ".sln", ".vcproj", ".vcxproj", ".filters", ".vspscc",
-    ".bat", ".nsi", ".wxs", ".cmake",
+    ".bat", ".sh", ".nsi", ".wxs", ".cmake",
     ".py", ".toml", ".lock", ".json", ".yml", ".yaml",
     ".md",
 }
-CODE_NAMES = {"keep_me", ".gitignore", ".gitattributes", ".clang-format", "CMakeLists.txt"}
+CODE_NAMES = {"keep_me", ".gitignore", ".gitattributes", ".clang-format", "CMakeLists.txt", "Dockerfile"}
 # Fork-authored tooling and project docs, covered by the repository's own license.
 CODE_DIRS = {"conductor", "tools", ".github"}
 

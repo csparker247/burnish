@@ -20,7 +20,7 @@ As a developer on any platform, I want to clone the repo, run `cmake --preset de
 ## Acceptance criteria
 
 - [ ] **Old tree moved.** `src/`, `dep/`, `doc/`, `etc/`, `dist/`, `makelinks.bat` and `sign.bat` are moved with `git mv` to `legacy/`, so the relative paths between them still work. The root keeps `license.txt`, `license.rtf`, `readme.txt`, `CLAUDE.md` and `conductor/`. The few installer references to `license` and `readme` are fixed, and `.gitignore` paths are updated.
-- [ ] **CMake project.** A root `CMakeLists.txt` (3.25 or later, C++20) and `CMakePresets.json` with `dev` (debug) and `release` presets. Dependencies come from a vcpkg manifest (`vcpkg.json`), and `find_package` also works with system packages on Linux.
+- [ ] **CMake project.** A root `CMakeLists.txt` (3.25 or later, C++23) and `CMakePresets.json` with `dev` (debug) and `release` presets. Dependencies come from a vcpkg manifest (`vcpkg.json`), and `find_package` also works with system packages on Linux.
 - [ ] **Repo hygiene.** A `.clang-format` matching `code_styleguides/cpp.md`. A `.gitattributes` that normalizes new code to LF and leaves `legacy/**` as it is.
 - [ ] **Codec API.** A portable, versioned C plug-in interface in `src/codec/`. It uses UTF-8 `const char*` paths and fixed-width integers, and has one exported entry point that returns a function table and an API version. It has no config-dialog function; encoder options are key/value pairs.
 - [ ] **Plug-in loader.** Loads plug-ins with `dlopen` or `LoadLibrary`, checks the API version, and rejects incompatible plug-ins with a clear error.

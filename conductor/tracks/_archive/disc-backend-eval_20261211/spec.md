@@ -3,7 +3,7 @@
 **Track ID:** disc-backend-eval_20261211
 **Type:** Chore (research spike)
 **Created:** 2026-12-11
-**Status:** Draft
+**Status:** Complete
 
 ## Summary
 
@@ -16,7 +16,7 @@ The old app has two back ends:
 - `CCore` (`src/app/core/core.cc`) runs `cdrecord`, `readcd` and `cdda2wav` and parses their console output.
 - `CCore2` (`core2*.cc`) sends MMC commands directly through ckMMC.
 
-ckFileSystem builds the ISO9660/Joliet/UDF images. None of these is known to work outside Windows in this codebase, and ckCore, ckFileSystem and ckMMC aren't vendored. This decision shapes the core library and is the biggest open item in [tech-stack.md](../../tech-stack.md). The priority order is Linux, then Windows, then macOS.
+ckFileSystem builds the ISO9660/Joliet/UDF images. None of these is known to work outside Windows in this codebase, and ckCore, ckFileSystem and ckMMC aren't vendored. This decision shapes the core library and is the biggest open item in [tech-stack.md](../../../tech-stack.md). The priority order is Linux, then Windows, then macOS.
 
 ## Motivation
 
@@ -24,23 +24,25 @@ Every burning feature depends on this choice. Making it from evidence, not assum
 
 ## Acceptance criteria
 
-- [ ] A requirements matrix, built from the old `CCore`/`CCore2`/ckFileSystem usage, lists every operation the back end must support. Expected entries include:
+- [x] A requirements matrix, built from the old `CCore`/`CCore2`/ckFileSystem usage, lists every operation the back end must support. Expected entries include:
   - drive enumeration and capabilities, and media info;
   - writing data discs (ISO9660, Joliet, UDF, multisession) and audio CDs (DAO, CD-Text, pregaps), mixed-mode discs and DVD-Video;
   - burning ISO and BIN/CUE images, and copying discs;
   - erasing and formatting CD-RW, DVD±RW and BD-RE;
   - reading data tracks, ripping audio and verifying;
   - simulated writes, speed selection, and eject or load.
-- [ ] For each candidate, a fact sheet gives: license and whether it's compatible with GPLv3; platform support; maintenance health (last release and activity); coverage of the requirements matrix; whether it's an in-process library or a CLI; whether it can be tested without hardware; and the packaging burden. Every claim cites a primary source. Candidates:
+- [x] For each candidate, a fact sheet gives: license and whether it's compatible with GPLv3; platform support; maintenance health (last release and activity); coverage of the requirements matrix; whether it's an in-process library or a CLI; whether it can be tested without hardware; and the packaging burden. Every claim cites a primary source. Candidates:
   - (a) ckMMC, ckFileSystem and ckCore
   - (b) libburn, libisofs and libisoburn
   - (c) native APIs on each platform: libburn on Linux, IMAPI2 on Windows, DiscRecording on macOS
   - (d) CLI tools: cdrtools or schilytools, cdrdao, xorriso
   - (e) our own MMC layer over SG_IO, SPTI and IOKit
-- [ ] Linux prototypes for the top one or two candidates can list drives, print media info, write an ISO, and blank rewritable media. Writes go to a virtual target where the candidate supports one (for example libburn's `stdio:` pseudo-drives), and to real hardware when it's available.
-- [ ] Feasibility probes for Windows and macOS. At a minimum: can an unprivileged app get the exclusive drive access needed to burn on macOS, and is IMAPI2 or SPTI usable on Windows?
-- [ ] An ADR at `docs/adr/0001-disc-backend.md` records the decision, the options considered, the rationale and the risks, plus a sketch of the portable disc-library interface (drive, media, job, progress and cancel, errors).
-- [ ] `tech-stack.md` is updated with the decision.
+- [x] Linux prototypes for the top one or two candidates can list drives, print media info, write an ISO, and blank rewritable media. Writes go to a virtual target where the candidate supports one (for example libburn's `stdio:` pseudo-drives), and to real hardware when it's available.
+  - Met on `stdio:` targets. No drive was available, so blanking real media and writing to hardware are deferred (research section 4.5).
+- [x] Feasibility probes for Windows and macOS. At a minimum: can an unprivileged app get the exclusive drive access needed to burn on macOS, and is IMAPI2 or SPTI usable on Windows?
+  - The probes are written and built, and the build feasibility of libburnia is answered on both platforms. The two access questions stay open until the probes run on hardware (research section 4.5). ADR 0001 names a fallback for each outcome.
+- [x] An ADR at `docs/adr/0001-disc-backend.md` records the decision, the options considered, the rationale and the risks, plus a sketch of the portable disc-library interface (drive, media, job, progress and cancel, errors).
+- [x] `tech-stack.md` is updated with the decision.
 
 ## Dependencies
 
@@ -61,7 +63,7 @@ None. The prototypes are standalone and don't need the CMake skeleton.
 ## Technical notes
 
 - Prototypes go in `prototypes/disc-backend/`, each with a short README. They're kept for reference but aren't part of the main build.
-- Test-driven development isn't required for prototype code (see [workflow.md](../../workflow.md)).
+- Test-driven development isn't required for prototype code (see [workflow.md](../../../workflow.md)).
 
 ---
 

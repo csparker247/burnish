@@ -23,14 +23,16 @@
 
 | Area | Decision | Status |
 | --- | --- | --- |
-| Language | C++20 | Decided |
+| Language | C++23 (moved from C++20 on 2026-12-11, for `std::expected` among others) | Decided |
 | Build | CMake (3.25+) with presets; dependencies through the system package manager or vcpkg | Decided |
+| Windows toolchain | MinGW-w64 (Qt's MinGW kit), because libburnia needs POSIX threads and other POSIX calls | Decided (ADR 0001) |
 | GUI | Qt 6 Widgets | Decided |
 | Platform priority | Linux, then Windows, then macOS | Decided |
 | Tests | GoogleTest, run through CTest | Proposed |
 | CI | GitHub Actions matrix (ubuntu, windows, macos), using current action versions with no deprecated Node 20 actions | Proposed |
-| Disc I/O back end | **Open.** Options: (a) port or extend ckMMC/ckFileSystem, (b) libburn + libisofs (strong on Linux, weaker elsewhere), (c) a back-end interface with a different implementation per platform. Evaluate each option's license, platform coverage and maintenance status. | To decide |
-| Base library | Replace ckCore with the standard library (`std::filesystem`, `std::thread`) and Qt where a GUI is involved; keep it only where the chosen back end needs it | To decide |
+| Disc I/O back end | libburn, libisofs and libisoburn (GPLv2+), linked in-process behind Burnish's own `disc` interface on every platform. Linux: distribution packages. macOS: built from source, plus a new IOKit adapter. Windows: built from source with a MinGW portability patch set and a new SPTI adapter. DiscRecording (macOS) and IMAPI2 (Windows) are fallbacks only. See [ADR 0001](../docs/adr/0001-disc-backend.md). | Decided (ADR 0001) |
+| Disc images | libisofs for ISO 9660, Joliet, Rock Ridge and El Torito. UDF and DVD-Video from a port of ckFileSystem's UDF 1.02 writer, without ckCore | Decided (ADR 0001) |
+| Base library | The standard library (`std::filesystem`, `std::thread`) and Qt where a GUI is involved. ckCore is dropped: the disc back end doesn't use it, and the UDF port removes its dependency on it | Decided (ADR 0001) |
 | Audio codecs | Keep the plug-in design. libsndfile (WAV/FLAC/Ogg), libvorbis, LAME. Drop WMA or make it Windows-only. | Proposed |
 | Translations | Convert `.irl` files to Qt Linguist `.ts` with a migration script that keeps the existing translations | Proposed |
 | Help | Markdown/HTML docs instead of CHM | Proposed |
@@ -39,8 +41,9 @@
 
 ## External dependencies to evaluate
 
-- **ckCore / ckFileSystem / ckMMC** (Christian Kindahl, kindahl.com). These aren't vendored; the build finds them through `CKROOTDIR`, `CKCOREDIR`, `CKFILESYSTEMDIR` and `CKMMCDIR`. Check their availability, license and non-Windows support before relying on them.
-- **cdrtools.** Its CDDL/GPL licensing has been disputed for years, and Linux distributions mostly ship the cdrkit fork or libburn instead. The fork should not need bundled cdrtools binaries.
+- **ckCore / ckFileSystem / ckMMC** (Christian Kindahl, kindahl.com). Evaluated in [ADR 0001](../docs/adr/0001-disc-backend.md): GPLv3, Windows-only for drive access, unmaintained since 2012. Only ckFileSystem's UDF and DVD-Video writer is kept, as a port.
+- **cdrtools.** Its CDDL/GPL licensing has been disputed for years, and Linux distributions mostly ship the cdrkit fork or libburn instead. Not used: libburn replaces it ([ADR 0001](../docs/adr/0001-disc-backend.md)).
+- **libburn / libisofs / libisoburn** (libburnia). Not in vcpkg or Homebrew (except libisofs). Windows and macOS builds build them from release tarballs, with our patches until upstream accepts them.
 - **smoke** (`dep/smoke`). A cosmetic "smoke" visual effect during erasing. Candidate for removal.
 
 ## Repository tooling

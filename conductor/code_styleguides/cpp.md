@@ -8,7 +8,7 @@
 
 ## New code
 
-- **Standard:** C++20. No compiler extensions (`__int64`, `__declspec`) outside the platform-specific layers.
+- **Standard:** C++23. No compiler extensions (`__int64`, `__declspec`) outside the platform-specific layers.
 - **Formatting:** set by `.clang-format` (to be added) and applied automatically. 4-space indentation and a 100-column limit. LF line endings in new files.
 - **Files:** `.cpp`/`.hpp`, with names in `snake_case`. Use `#pragma once`.
 - **Naming:** `PascalCase` for types, `snake_case` for functions and variables, a trailing `_` for private members (`drive_`), `kPascalCase` for constants. No Hungarian notation.

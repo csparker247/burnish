@@ -16,8 +16,11 @@ Navigation hub for project context.
 <!-- Auto-populated by /conductor:new-track -->
 
 - [Asset audit and rebrand](./tracks/asset-rebrand_20261211/index.md) (4 phases, 15 tasks): complete
-- [Disc back-end evaluation](./tracks/disc-backend-eval_20261211/index.md) (4 phases, 16 tasks)
 - [CMake build skeleton](./tracks/cmake-skeleton_20261211/index.md) (4 phases, 15 tasks)
+
+## Archived Tracks
+
+- [Disc back-end evaluation](./tracks/_archive/disc-backend-eval_20261211/index.md) (4 phases, 16 tasks): complete
 
 ## Getting Started
 
