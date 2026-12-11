@@ -1,0 +1,19 @@
+{
+  "id": "asset-rebrand_20261211",
+  "title": "Asset audit and rebrand",
+  "type": "chore",
+  "status": "in_progress",
+  "created": "2026-12-11T00:00:00Z",
+  "updated": "2026-12-11T12:00:00Z",
+  "phases": {
+    "total": 4,
+    "completed": 0
+  },
+  "tasks": {
+    "total": 15,
+    "completed": 0
+  },
+  "current_phase": 1,
+  "current_task": "1.1",
+  "commits": []
+}
