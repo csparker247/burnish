@@ -1,6 +1,6 @@
 # libburnia prototype (Task 3.1)
 
-`burn_probe` links libburn and libisofs into one C++20 program and runs the disc-backend operations through their C APIs, in-process. It is a throwaway for the [disc back-end evaluation](../../../conductor/tracks/disc-backend-eval_20261211/spec.md), not part of the build. The findings are written up in [`docs/research/disc-backend.md`](../../../docs/research/disc-backend.md), section 4.
+`burn_probe` links libburn and libisofs into one C++20 program and runs the disc-backend operations through their C APIs, in-process. It is a throwaway for the [disc back-end evaluation](../../../conductor/tracks/_archive/disc-backend-eval_20261211/spec.md), not part of the build. The findings are written up in [`docs/research/disc-backend.md`](../../../docs/research/disc-backend.md), section 4.
 
 ## Run it
 

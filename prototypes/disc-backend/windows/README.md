@@ -1,6 +1,6 @@
 # Windows probe (Task 3.4)
 
-Two checks for option (f), libburnia with a new Windows adapter, from the [disc back-end evaluation](../../../conductor/tracks/disc-backend-eval_20261211/spec.md). The findings are in [`docs/research/disc-backend.md`](../../../docs/research/disc-backend.md), section 4.
+Two checks for option (f), libburnia with a new Windows adapter, from the [disc back-end evaluation](../../../conductor/tracks/_archive/disc-backend-eval_20261211/spec.md). The findings are in [`docs/research/disc-backend.md`](../../../docs/research/disc-backend.md), section 4.
 
 ```sh
 docker build -t burnish-windows-probe prototypes/disc-backend/windows

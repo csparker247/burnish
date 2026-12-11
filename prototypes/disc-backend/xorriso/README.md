@@ -6,7 +6,7 @@
 2. Send `-pkt_output on -msg_op start_sieve - -reassure off -report_about UPDATE -abort_on NEVER ...` first.
 3. End every command line with `-mark N`, and read until `M:` reports `N`.
 
-Output lines are tagged `R:` (results), `I:` (messages) and `M:` (marks). A Qt front end would do the same with `QProcess`. It is a throwaway for the [disc back-end evaluation](../../../conductor/tracks/disc-backend-eval_20261211/spec.md). The findings are in [`docs/research/disc-backend.md`](../../../docs/research/disc-backend.md), section 4.
+Output lines are tagged `R:` (results), `I:` (messages) and `M:` (marks). A Qt front end would do the same with `QProcess`. It is a throwaway for the [disc back-end evaluation](../../../conductor/tracks/_archive/disc-backend-eval_20261211/spec.md). The findings are in [`docs/research/disc-backend.md`](../../../docs/research/disc-backend.md), section 4.
 
 ## Run it
 

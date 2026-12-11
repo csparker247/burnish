@@ -16,7 +16,7 @@ The old app has two back ends:
 - `CCore` (`src/app/core/core.cc`) runs `cdrecord`, `readcd` and `cdda2wav` and parses their console output.
 - `CCore2` (`core2*.cc`) sends MMC commands directly through ckMMC.
 
-ckFileSystem builds the ISO9660/Joliet/UDF images. None of these is known to work outside Windows in this codebase, and ckCore, ckFileSystem and ckMMC aren't vendored. This decision shapes the core library and is the biggest open item in [tech-stack.md](../../tech-stack.md). The priority order is Linux, then Windows, then macOS.
+ckFileSystem builds the ISO9660/Joliet/UDF images. None of these is known to work outside Windows in this codebase, and ckCore, ckFileSystem and ckMMC aren't vendored. This decision shapes the core library and is the biggest open item in [tech-stack.md](../../../tech-stack.md). The priority order is Linux, then Windows, then macOS.
 
 ## Motivation
 
@@ -63,7 +63,7 @@ None. The prototypes are standalone and don't need the CMake skeleton.
 ## Technical notes
 
 - Prototypes go in `prototypes/disc-backend/`, each with a short README. They're kept for reference but aren't part of the main build.
-- Test-driven development isn't required for prototype code (see [workflow.md](../../workflow.md)).
+- Test-driven development isn't required for prototype code (see [workflow.md](../../../workflow.md)).
 
 ---
 

@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (2026-12-11)
 - **Date:** 2026-12-11
-- **Track:** [disc-backend-eval_20261211](../../conductor/tracks/disc-backend-eval_20261211/spec.md)
+- **Track:** [disc-backend-eval_20261211](../../conductor/tracks/_archive/disc-backend-eval_20261211/spec.md)
 - **Evidence:** [disc back-end research](../research/disc-backend.md), sections 1–4, and the prototypes in [`prototypes/disc-backend/`](../../prototypes/disc-backend/)
 
 ## Context

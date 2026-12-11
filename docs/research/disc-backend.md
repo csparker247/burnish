@@ -1,6 +1,6 @@
 # Disc back-end research
 
-Research notes for the [disc back-end evaluation](../../conductor/tracks/disc-backend-eval_20261211/spec.md). The decision itself will be recorded in `docs/adr/0001-disc-backend.md`.
+Research notes for the [disc back-end evaluation](../../conductor/tracks/_archive/disc-backend-eval_20261211/spec.md). The decision itself will be recorded in `docs/adr/0001-disc-backend.md`.
 
 ## 1. What the old back end does
 

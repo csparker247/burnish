@@ -1,0 +1,29 @@
+{
+  "id": "disc-backend-eval_20261211",
+  "title": "Disc back-end evaluation",
+  "type": "chore",
+  "status": "archived",
+  "created": "2026-12-11T00:00:00Z",
+  "updated": "2026-12-11T00:00:00Z",
+  "current_phase": 4,
+  "current_task": null,
+  "phases": {
+    "total": 4,
+    "completed": 4
+  },
+  "tasks": {
+    "total": 16,
+    "completed": 16
+  },
+  "commits": [
+    "e5f7ad2: Researched the disc back-end candidates.",
+    "bcd070b: Treated shell scripts and Dockerfiles as build files in the asset check.",
+    "bfa86fe: Prototyped libburnia, xorriso and the platform probes for the disc back end.",
+    "a0cea22: Wrote ADR 0001 on the disc back end.",
+    "db8ffb1: Moved the project's C++ standard from C++20 to C++23.",
+    "ed27a07: Accepted ADR 0001 and completed the disc back-end evaluation track."
+  ],
+  "archived": true,
+  "archived_at": "2026-12-11T00:00:00Z",
+  "archive_reason": "Completed"
+}

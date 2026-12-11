@@ -1,6 +1,6 @@
 # macOS probe (Task 3.3)
 
-Two checks for option (f), libburnia with a new macOS adapter, from the [disc back-end evaluation](../../../conductor/tracks/disc-backend-eval_20261211/spec.md). The findings are in [`docs/research/disc-backend.md`](../../../docs/research/disc-backend.md), section 4.
+Two checks for option (f), libburnia with a new macOS adapter, from the [disc back-end evaluation](../../../conductor/tracks/_archive/disc-backend-eval_20261211/spec.md). The findings are in [`docs/research/disc-backend.md`](../../../docs/research/disc-backend.md), section 4.
 
 ## 1. libburnia builds and runs natively
 
