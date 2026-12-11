@@ -1,30 +1,69 @@
+# Legacy Visual Studio build output
 /bin/
+/obj/
+/output/
+/dist/
+/src/Win32/
+/src/x64/
+/src/setup/ir_plugin/Win32/
+/src/setup/ir_plugin/x64/
+/src/ipch/*
+/src/_ReSharper.infrarecorder_vc10/*
+
+# Third-party sources unpacked into dep/ (see dep/readme.txt)
 /dep/cdrtools/
 /dep/lame/
 /dep/libogg/
 /dep/libsndfile/
 /dep/libvorbis/
 /dep/smoke/
-/dist/
+
+# Generated files
 /doc/english/infrarecorder.chm
-/obj/
-/output/
-/src/_ReSharper.infrarecorder_vc10/*
-/src/ipch/*
 /src/shell/dlldata.c
 /src/shell/shell.hh
 /src/shell/shell_i.c
 /src/shell/shell_p.c
-/src/Win32/
-/src/x64/
-/src/setup/ir_plugin/Win32/
-/src/setup/ir_plugin/x64/
 /src/tests/test.cc
+
+# Visual Studio user and cache files
+.vs/
+ipch/
 *.aps
 *.ncb
 *.opensdf
-*.user
 *.sdf
 *.suo
+*.user
+*.VC.db
+*.VC.opendb
+
+# CMake and native build output
+/build/
+/out/
+CMakeUserPresets.json
+compile_commands.json
+.cache/
+
+# Python tooling (tools/)
+/tools/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Code-signing secrets
 christian_kindahl.pfx
 christian_kindahl.psw
+*.pfx
+*.p12

@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "project_type": "brownfield",
+  "current_section": "styleguides",
+  "current_question": 0,
+  "completed_sections": ["product", "guidelines", "tech_stack", "workflow", "styleguides"],
+  "answers": {
+    "name": "New name, TBD (rebrand required by logo license)",
+    "gui_toolkit": "Qt 6",
+    "platform_priority": ["linux", "windows", "macos"],
+    "tdd": "moderate",
+    "commit_style": "descriptive sentences (inferred from history)",
+    "review": "non-trivial changes",
+    "checkpoints": "after each phase",
+    "styleguides": ["cpp", "general"],
+    "default_branch": "main"
+  },
+  "files_created": [
+    "conductor/index.md", "conductor/product.md", "conductor/product-guidelines.md",
+    "conductor/tech-stack.md", "conductor/workflow.md", "conductor/tracks.md",
+    "conductor/code_styleguides/cpp.md", "conductor/code_styleguides/general.md"
+  ],
+  "started_at": "2026-12-11T00:00:00Z",
+  "last_updated": "2026-12-11T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "cmake-skeleton_20261211",
+  "title": "CMake build skeleton",
+  "type": "feature",
+  "status": "pending",
+  "created": "2026-12-11T00:00:00Z",
+  "updated": "2026-12-11T00:00:00Z",
+  "phases": {
+    "total": 4,
+    "completed": 0
+  },
+  "tasks": {
+    "total": 15,
+    "completed": 0
+  }
+}
