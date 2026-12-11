@@ -1137,7 +1137,7 @@ At an assumed 1,500 to 2,500 lines of tested, debugged low-level code per person
 
 The fact sheets point to an option that isn't in the spec's list. libburn keeps all operating-system code in one adapter file per platform, behind about 16 `sg_*` functions (`sg_initialize`, `sg_give_next_adr`, `sg_grab`, `sg_issue_command`, `sg_release` and so on). The adapters in libburn 1.5.8 are small: `sg-netbsd.c` 916 lines, `sg-solaris.c` 1,018, `sg-libcdio.c` 1,019, `sg-freebsd.c` 1,181 and `sg-linux.c` 2,659 (`wc -l` on the release tarball). Above them, the MMC, SPC, drive and write code that we would otherwise write ourselves is about 15,600 lines (`mmc.c`, `spc.c`, `drive.c`, `write.c`).
 
-So option (f) is libburnia everywhere, with two new adapters: SPTI on Windows and IOKit on macOS (with DiskArbitration unmount and claim). The transport work is the same as in option (e), but about 1,000–1,500 lines per platform instead of 17,000–32,000 lines in total. The core already compiles on both platforms, though only through other people's builds: GNU xorriso bundles libburn, libisofs and libisoburn, and it is packaged by Homebrew and MSYS2 (sections 3.2 and 3.4). The access questions for SPTI and IOKit are the same ones the Phase 3 probes have to answer for (e).
+So option (f) is libburnia everywhere, with two new adapters: SPTI on Windows and IOKit on macOS (with DiskArbitration unmount and claim). The transport work is the same as in option (e), but about 1,000–1,500 lines per platform instead of 17,000–32,000 lines in total. The core already compiles on both platforms, though only through other people's builds: GNU xorriso bundles libburn, libisofs and libisoburn, and it is packaged by Homebrew and MSYS2 (sections 3.2 and 3.4). Section 4.4 corrects this for Windows: the MSYS2 build runs on its POSIX runtime, and libburnia does not build for native Windows as it stands. The access questions for SPTI and IOKit are the same ones the Phase 3 probes have to answer for (e).
 
 #### Scorecard
 
@@ -1185,3 +1185,75 @@ No leading option builds UDF or DVD-Video images. This is a separate decision fo
 - **Task 3.1: libburnia linked in-process on Linux.** List drives, print media info, build an image with libisofs and write it to a `stdio:` target, and blank where hardware is available.
 - **Task 3.2: the same steps through `xorriso -pkt_output` on Linux.** This measures what driving the CLI costs compared with linking: progress, cancel and error handling through a pipe.
 - **Tasks 3.3 and 3.4: aim the probes at option (f).** On Windows, check unprivileged SPTI and whether libburn and libisofs build natively. On macOS, check unprivileged exclusive access through IOKit. Test DiscRecording and IMAPI2 only as far as needed to judge the fallback.
+
+## 4. Prototype findings
+
+Phase 3 ran on 2026-12-11 with no optical drive available. Everything that needs only software ran: in Debian containers on Docker Desktop, natively on macOS 27.2.1 (arm64), and as a MinGW cross-build with Wine. Every test that needs a drive was written and built, and is listed in section 4.5 for a later run. Each prototype's README holds the commands and full results:
+
+- [`libburn/`](../../prototypes/disc-backend/libburn/README.md): libburn and libisofs linked in-process (Task 3.1)
+- [`xorriso/`](../../prototypes/disc-backend/xorriso/README.md): xorriso driven through its dialog protocol (Task 3.2)
+- [`macos/`](../../prototypes/disc-backend/macos/README.md): native libburnia build and the IOKit probe (Task 3.3)
+- [`windows/`](../../prototypes/disc-backend/windows/README.md): MinGW cross-build and the SPTI probe (Task 3.4)
+
+### 4.1 libburnia linked in-process
+
+`burn_probe` (436 lines of C++20) runs the whole data path against `stdio:` targets: list drives, media info, simulated write, an image built by libisofs while libburn writes it, read-back, cancel, blank and error reporting. Every step behaved as the API documentation says, with these findings for the design:
+
+- **Progress is polled, not pushed.** `burn_drive_get_status` and `burn_fifo_inquire_status` give sector counts and FIFO fill. A worker thread can poll and send Qt signals.
+- **Cancel works and is quick.** `burn_drive_cancel` stopped a write in about 0.3 s, and the same target could be written again afterwards.
+- **Errors carry numbers.** The message queue gives severity, a numeric code, errno and text, but no structured SCSI sense data.
+- **The default write profile resets file modes.** libisofs profile 2 ("distribution") makes every file 0444, which the app must expose as a setting (FS-13).
+- **`stdio:` covers data writing only.** Blanking a `stdio:` target is refused, and plain libburn reports no multisession for it. libisoburn adds both by emulation (section 4.2), so the app should link libisoburn as well. It is also what gives multisession on overwritable media such as DVD+RW and BD-RE.
+- **C++ friction is small.** It came down to an include order, `namespace burn`, and one pointer cast between libisofs's and libburn's `burn_source` declarations.
+
+### 4.2 xorriso as a child process
+
+`xorriso_probe.py` (210 lines of Python) runs the same steps through `-dialog on -pkt_output on`. It works, but it is weaker than linking on every point the spec cares about (X-6 to X-8):
+
+| | Linked | xorriso dialog mode |
+| --- | --- | --- |
+| Progress | Polled structs, as often as wanted | Text every 0.1 s at best, in a format that differs from the man page |
+| Cancel | About 0.3 s; the process and drive stay usable | SIGINT kills the process after about 1.2 s; start a new one |
+| Errors | Severity, numeric code, errno, text | Severity and text only |
+| Protocol mistakes | Compile errors | Hangs (a missing `--` swallows the mark) |
+| Crash isolation | None | Yes |
+
+xorriso's libisoburn layer emulated multisession and blanking on a `stdio:` file (2 sessions written, then "is blank"). The same layer is a linkable library, so this is no reason to choose the CLI. **Verdict: link the libraries.** xorriso stays useful as a reference implementation and for checking our images.
+
+### 4.3 macOS
+
+- **libburnia builds natively.** libburn 1.5.8 and libisofs 1.5.8.pl02 build from the release tarballs with Apple clang 21, with only minor warnings (13 of libburn's 15 are unused variables or functions). `burn_probe` gives the same `stdio:` results as on Linux. libburn selects `sg-dummy.c` and says so at build time and at run time (0x2016b).
+- **The adapter is the only gap.** Everything above the transport, and the hardware-free tests, already work on macOS.
+- **Drive access is unverified.** `iokit_probe` runs the DiskArbitration unmount and claim, then the MMC user client, `ObtainExclusiveAccess`, INQUIRY and GET CONFIGURATION. On this Mac it finds no authoring devices.
+- **Safety lesson.** An early version of the probe matched every IOKit service and sent `DADiskUnmount` to internal disks. Nothing was unmounted. A real adapter must match under `IOPropertyMatch`, check the MMC peripheral class and check the media kind before unmounting.
+
+### 4.4 Windows
+
+- **libburnia does not build for native Windows.** With MinGW-w64, libisofs fails in 35 of 36 sources and libburn in 7 of 30.
+  - The causes are few: POSIX types in `libisofs.h` (`uid_t`, `gid_t`), symlink calls, libburn's POSIX signal handling, `fcntl` and `fsync`, and libisofs helpers (`nl_langinfo`, `fnmatch`, `pwd.h`, and `fork` in its filters).
+  - A native build therefore needs a portability layer as well as the SPTI adapter. That layer is a compatibility header, `_WIN32` branches in about seven libburn files, and replacements for the libisofs helpers, or a build without the filters.
+- **Upstream's Windows route is Cygwin.** It uses libcdio through `sg-libcdio.c` and links `cygwin1.dll`, which only fits a separate helper process.
+- **Correction to section 3.6.** MSYS2's xorriso is built only for its POSIX `msys` environment, and there is no `mingw-w64` build. Section 3.6 assumed MSYS2 already builds the core natively, and it doesn't. The package also doesn't depend on libcdio, so it probably can't reach drives at all (not tested).
+- **Local file names need care.** libisofs opens local files through narrow paths. The app can supply file contents itself (`IsoStreamIface`) and read through wide-character paths.
+- **Drive access is unverified.** `spti_probe.exe` opens each CD-ROM volume and sends INQUIRY and GET CONFIGURATION, optionally after locking and dismounting the volume. With `--blank` it sends BLANK only to write-once media, which the drive must reject. Under Wine it reports not elevated and finds no drives, as expected.
+
+### 4.5 Deferred hardware tests
+
+| Test | Platform | How | What it decides |
+| --- | --- | --- | --- |
+| Standard user gets exclusive access, with and without unmounting first | macOS | `iokit_probe`, then `iokit_probe --unmount`, with a mounted disc | Whether the IOKit adapter works without admin rights (X-5) |
+| The same from a sandboxed, signed app | macOS | `iokit_probe` inside an App Sandbox build | Whether a sandboxed app is possible, or distribution must be outside the sandbox |
+| Standard user's write-class command reaches the drive, with and without lock and dismount | Windows | `spti_probe --blank` and `spti_probe --lock --blank`, with a mounted write-once disc | Whether the SPTI adapter works without elevation (X-5) |
+| Blank and write a real disc; erase, format, multisession and audio | Linux | `burn_probe` against `/dev/sr0`, with RW and write-once media | Confirms the Linux path end to end (WR, ER) |
+| Cancel during blanking | Linux | `burn_probe blank` and cancel | Section 3.2 says blanking can't be cancelled (X-7) |
+
+### 4.6 What this changes for the choice
+
+- **Linux:** (b) is confirmed in practice. Link libburn, libisofs and libisoburn.
+- **macOS:** (f) stands. The core builds and runs; what is missing is the IOKit adapter, plus the access test.
+- **Windows:** (f) costs more than section 3.6 estimated, because it needs a portability layer in shared upstream code on top of the adapter. The options for the ADR are:
+  - carry or upstream a MinGW portability patch set for libburn and libisofs;
+  - run a Cygwin-built helper process that uses libcdio, and accept the protocol costs in section 4.2;
+  - use the fallback, (c) IMAPI2, for Windows only.
+- **The back-end interface must allow a different back end per platform.** It has to fit libburn's model (polled progress, a message queue with numeric codes, cancel by request) without depending on it, so that a Windows-only back end stays possible.
+- **UDF and DVD-Video (FS-5, FS-6)** remain a separate decision for the ADR (section 3.6).

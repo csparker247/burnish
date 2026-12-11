@@ -6,14 +6,14 @@
   "created": "2026-12-11T00:00:00Z",
   "updated": "2026-12-11T00:00:00Z",
   "current_phase": 3,
-  "current_task": "3.1",
+  "current_task": "3.5",
   "phases": {
     "total": 4,
     "completed": 2
   },
   "tasks": {
     "total": 16,
-    "completed": 8
+    "completed": 13
   },
   "commits": [
     "e239255: Listed the operations and options of the old disc back end.",
@@ -23,6 +23,11 @@
     "700fa8c: Added the fact sheet for native platform APIs to the disc back-end research.",
     "7cb2bd8: Added the libburn, libisofs and libisoburn fact sheet to the disc back-end research.",
     "87831ca: Added the CLI tools fact sheet to the disc back-end research.",
-    "b2dc134: Scored the disc back-end candidates and proposed what to prototype."
+    "b2dc134: Scored the disc back-end candidates and proposed what to prototype.",
+    "65f72bf: Added the libburnia prototype for the disc back-end evaluation.",
+    "c9c16e7: Added the xorriso dialog-mode prototype for the disc back-end evaluation.",
+    "28a6395: Added the macOS probe for the disc back-end evaluation.",
+    "a4576b1: Added the Windows probe for the disc back-end evaluation.",
+    "b4774ac: Recorded the prototype findings for the disc back-end evaluation."
   ]
 }

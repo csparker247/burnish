@@ -40,17 +40,19 @@ Gather requirements from the old code, research the candidates from primary sour
 
 ### Tasks
 
-- [~] Task 3.1: Linux prototype for the first candidate: list drives, show media info, write an ISO to a virtual target, and blank.
-- [ ] Task 3.2: Linux prototype for the second candidate, if one was chosen.
-- [ ] Task 3.3: macOS probe: test whether exclusive drive access is possible, and whether DiscRecording can do the matrix's must-have items.
+- [x] Task 3.1: Linux prototype for the first candidate: list drives, show media info, write an ISO to a virtual target, and blank.
+- [x] Task 3.2: Linux prototype for the second candidate, if one was chosen.
+- [x] Task 3.3: macOS probe: test whether exclusive drive access is possible, and whether DiscRecording can do the matrix's must-have items.
   - As a standard user, try the DiskArbitration unmount and claim, then MMC user client → SCSITask interface → `ObtainExclusiveAccess` sequence from the OpenBurningSuite note in research section 3.5.
-- [ ] Task 3.4: Windows probe: a minimal check of IMAPI2 or SPTI drive enumeration and media info.
+  - [ ] Hardware run deferred: no optical drive available on 2026-12-11. Run `prototypes/disc-backend/macos/iokit_probe` as described in its README.
+- [x] Task 3.4: Windows probe: a minimal check of IMAPI2 or SPTI drive enumeration and media info.
   - As a standard (non-admin) user, send BLANK through SPTI to a drive with a mounted disc, with and without locking and dismounting the volume first (see the OpenBurningSuite note in research section 3.5).
-- [ ] Task 3.5: Record the findings in `docs/research/disc-backend.md`.
+  - [ ] Hardware run deferred: no optical drive available on 2026-12-11. Run `prototypes/disc-backend/windows/spti_probe.exe` as described in its README.
+- [x] Task 3.5: Record the findings in `docs/research/disc-backend.md`.
 
 ### Verification
 
-- [ ] The prototypes run, with output recorded in the research notes. Tests on hardware are noted where they happened.
+- [x] The prototypes run, with output recorded in the research notes. Tests on hardware are noted where they happened (none ran; section 4.5 lists them).
 
 ## Phase 4: Decision
 
