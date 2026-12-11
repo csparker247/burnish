@@ -2,14 +2,14 @@
   "id": "disc-backend-eval_20261211",
   "title": "Disc back-end evaluation",
   "type": "chore",
-  "status": "in_progress",
+  "status": "complete",
   "created": "2026-12-11T00:00:00Z",
   "updated": "2026-12-11T00:00:00Z",
   "current_phase": 4,
-  "current_task": "4.3",
+  "current_task": null,
   "phases": {
     "total": 4,
-    "completed": 3
+    "completed": 4
   },
   "tasks": {
     "total": 16,

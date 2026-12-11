@@ -3,7 +3,7 @@
 **Track ID:** disc-backend-eval_20261211
 **Spec:** [spec.md](./spec.md)
 **Created:** 2026-12-11
-**Status:** [~] In Progress
+**Status:** [x] Complete
 
 ## Overview
 
@@ -64,13 +64,13 @@ Gather requirements from the old code, research the candidates from primary sour
 
 ### Verification
 
-- [ ] The user signs off on the ADR.
+- [x] The user signs off on the ADR. (Approved 2026-12-11, after moving the project to C++23.)
 
 ## Final verification
 
-- [ ] All acceptance criteria are met.
-- [ ] The documentation is updated.
-- [ ] Ready for review.
+- [x] All acceptance criteria are met, with the hardware runs deferred as agreed in phase 3 (spec notes).
+- [x] The documentation is updated.
+- [x] Ready for review.
 
 ---
 

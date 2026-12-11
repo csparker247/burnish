@@ -25,14 +25,14 @@
 | --- | --- | --- |
 | Language | C++23 (moved from C++20 on 2026-12-11, for `std::expected` among others) | Decided |
 | Build | CMake (3.25+) with presets; dependencies through the system package manager or vcpkg | Decided |
-| Windows toolchain | MinGW-w64 (Qt's MinGW kit), because libburnia needs POSIX threads and other POSIX calls | Proposed in ADR 0001 |
+| Windows toolchain | MinGW-w64 (Qt's MinGW kit), because libburnia needs POSIX threads and other POSIX calls | Decided (ADR 0001) |
 | GUI | Qt 6 Widgets | Decided |
 | Platform priority | Linux, then Windows, then macOS | Decided |
 | Tests | GoogleTest, run through CTest | Proposed |
 | CI | GitHub Actions matrix (ubuntu, windows, macos), using current action versions with no deprecated Node 20 actions | Proposed |
-| Disc I/O back end | libburn, libisofs and libisoburn (GPLv2+), linked in-process behind Burnish's own `disc` interface on every platform. Linux: distribution packages. macOS: built from source, plus a new IOKit adapter. Windows: built from source with a MinGW portability patch set and a new SPTI adapter. DiscRecording (macOS) and IMAPI2 (Windows) are fallbacks only. See [ADR 0001](../docs/adr/0001-disc-backend.md). | Proposed in ADR 0001 |
-| Disc images | libisofs for ISO 9660, Joliet, Rock Ridge and El Torito. UDF and DVD-Video from a port of ckFileSystem's UDF 1.02 writer, without ckCore | Proposed in ADR 0001 |
-| Base library | The standard library (`std::filesystem`, `std::thread`) and Qt where a GUI is involved. ckCore is dropped: the disc back end doesn't use it, and the UDF port removes its dependency on it | Proposed in ADR 0001 |
+| Disc I/O back end | libburn, libisofs and libisoburn (GPLv2+), linked in-process behind Burnish's own `disc` interface on every platform. Linux: distribution packages. macOS: built from source, plus a new IOKit adapter. Windows: built from source with a MinGW portability patch set and a new SPTI adapter. DiscRecording (macOS) and IMAPI2 (Windows) are fallbacks only. See [ADR 0001](../docs/adr/0001-disc-backend.md). | Decided (ADR 0001) |
+| Disc images | libisofs for ISO 9660, Joliet, Rock Ridge and El Torito. UDF and DVD-Video from a port of ckFileSystem's UDF 1.02 writer, without ckCore | Decided (ADR 0001) |
+| Base library | The standard library (`std::filesystem`, `std::thread`) and Qt where a GUI is involved. ckCore is dropped: the disc back end doesn't use it, and the UDF port removes its dependency on it | Decided (ADR 0001) |
 | Audio codecs | Keep the plug-in design. libsndfile (WAV/FLAC/Ogg), libvorbis, LAME. Drop WMA or make it Windows-only. | Proposed |
 | Translations | Convert `.irl` files to Qt Linguist `.ts` with a migration script that keeps the existing translations | Proposed |
 | Help | Markdown/HTML docs instead of CHM | Proposed |
