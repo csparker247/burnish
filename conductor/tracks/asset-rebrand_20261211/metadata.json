@@ -2,18 +2,26 @@
   "id": "asset-rebrand_20261211",
   "title": "Asset audit and rebrand",
   "type": "chore",
-  "status": "in_progress",
+  "status": "complete",
   "created": "2026-12-11T00:00:00Z",
-  "updated": "2026-12-11T12:00:00Z",
+  "updated": "2026-12-11T18:00:00Z",
   "phases": {
     "total": 4,
-    "completed": 0
+    "completed": 4
   },
   "tasks": {
     "total": 15,
-    "completed": 0
+    "completed": 15
   },
-  "current_phase": 1,
-  "current_task": "1.1",
-  "commits": []
+  "current_phase": 4,
+  "current_task": null,
+  "commits": [
+    "098ca67: Added Conductor project context and CLAUDE.md.",
+    "60536f2: Reorganized .gitignore and added CMake, Python, editor and OS entries.",
+    "a622b8f: Added Python asset tools: inventory, Tango comparison, manifest check and placeholder generator.",
+    "c5c5f0e: Added ASSETS.md, classifying every tracked asset, with the evidence for each classification.",
+    "9bee9b8: Replaced the restricted images with CC0 placeholders and removed the compiled help.",
+    "(this commit): Rebranded the fork as Burnish: README, attribution rules and project docs.",
+    "github: renamed csparker247/infrarecorder to csparker247/burnish and updated the description"
+  ]
 }

@@ -1,4 +1,4 @@
-# Conductor - InfraRecorder fork (name TBD)
+# Conductor - Burnish (InfraRecorder fork)
 
 Navigation hub for project context.
 
@@ -15,7 +15,7 @@ Navigation hub for project context.
 
 <!-- Auto-populated by /conductor:new-track -->
 
-- [Asset audit and rebrand](./tracks/asset-rebrand_20261211/index.md) (4 phases, 15 tasks)
+- [Asset audit and rebrand](./tracks/asset-rebrand_20261211/index.md) (4 phases, 15 tasks): complete
 - [Disc back-end evaluation](./tracks/disc-backend-eval_20261211/index.md) (4 phases, 16 tasks)
 - [CMake build skeleton](./tracks/cmake-skeleton_20261211/index.md) (4 phases, 15 tasks)
 

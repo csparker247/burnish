@@ -3,7 +3,7 @@
 **Track ID:** asset-rebrand_20261211
 **Type:** Chore
 **Created:** 2026-12-11
-**Status:** Draft
+**Status:** Complete (2026-12-11)
 
 ## Summary
 
@@ -21,12 +21,12 @@ The fork can't ship, or build a derived product, while restricted assets are in 
 
 ## Acceptance criteria
 
-- [ ] `ASSETS.md` lists every non-code file that git tracks (images, icons, audio test data, help sources and screenshots, RTF/CHM project files). Each entry gives the path, format and dimensions, license class, source, and disposition (keep, replace, remove, or unknown with a follow-up). A script checks the manifest against `git ls-files` and fails on any file that isn't listed.
-- [ ] No file in the "logo" or "non-Tango original" class remains in the working tree. Each one is replaced by a generated placeholder with the same file name, format, dimensions and color depth. Toolbar strips keep their frame count and transparency-mask color, so the old `.rc` references and code still work.
-- [ ] The placeholders are released CC0, and the manifest says so.
-- [ ] The new name is chosen and recorded in `product.md` with the reasons for it, after a conflict check of GitHub, Flathub, Homebrew, winget, the Debian and Fedora package names, a basic trademark search, and a domain or handle search.
-- [ ] A root `README.md` gives the new name and the fork's status, credits Christian Kindahl and the original InfraRecorder, and summarizes the licensing (GPLv3 code, per-class asset licenses, a pointer to `ASSETS.md`). The original `readme.txt` is kept unchanged.
-- [ ] The way modified files will be marked, as GPLv3 section 5(a) requires, is decided and added to `code_styleguides/cpp.md`.
+- [x] `ASSETS.md` lists every non-code file that git tracks (images, icons, audio test data, help sources and screenshots, RTF/CHM project files). Each entry gives the path, format and dimensions, license class, source, and disposition (keep, replace, remove, or unknown with a follow-up). A script checks the manifest against `git ls-files` and fails on any file that isn't listed.
+- [x] No file in the "logo" or "non-Tango original" class remains in the working tree. (The 8 compiled `.chm` help files were removed instead, as approved in Phase 1.) Each one is replaced by a generated placeholder with the same file name, format, dimensions and color depth. Toolbar strips keep their frame count and transparency-mask color, so the old `.rc` references and code still work.
+- [x] The placeholders are released CC0, and the manifest says so.
+- [x] The new name is chosen and recorded in `product.md` with the reasons for it, after a conflict check of GitHub, Flathub, Homebrew, winget, the Debian and Fedora package names, a basic trademark search, and a domain or handle search.
+- [x] A root `README.md` gives the new name and the fork's status, credits Christian Kindahl and the original InfraRecorder, and summarizes the licensing (GPLv3 code, per-class asset licenses, a pointer to `ASSETS.md`). The original `readme.txt` is kept unchanged.
+- [x] The way modified files will be marked, as GPLv3 section 5(a) requires, is decided and added to `code_styleguides/cpp.md`.
 
 ## Dependencies
 

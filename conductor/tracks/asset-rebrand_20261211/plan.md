@@ -3,7 +3,7 @@
 **Track ID:** asset-rebrand_20261211
 **Spec:** [spec.md](./spec.md)
 **Created:** 2026-12-11
-**Status:** [~] In Progress
+**Status:** [x] Complete
 
 ## Overview
 
@@ -13,62 +13,62 @@ Build the asset manifest first, then choose the name. Running those two in paral
 
 ### Tasks
 
-- [~] Task 1.1: Write a script in `tools/` that lists every non-code file git tracks, with its format, dimensions and color depth, and writes a draft manifest.
-- [ ] Task 1.2: Confirm the Tango library's license from a primary source. Get the reference icon set and compare each image with it, by perceptual hash plus a visual check.
-- [ ] Task 1.3: Classify the help docs and screenshots, test audio data, translation files and `license.rtf`.
-- [ ] Task 1.4: Write `ASSETS.md`, including a disposition for every entry. Add the check that compares the manifest with `git ls-files`, with tests.
+- [x] Task 1.1: Write a script in `tools/` that lists every non-code file git tracks, with its format, dimensions and color depth, and writes a draft manifest.
+- [x] Task 1.2: Confirm the Tango library's license from a primary source. Get the reference icon set and compare each image with it, by perceptual hash plus a visual check.
+- [x] Task 1.3: Classify the help docs and screenshots, test audio data, translation files and `license.rtf`.
+- [x] Task 1.4: Write `ASSETS.md`, including a disposition for every entry. Add the check that compares the manifest with `git ls-files`, with tests.
 
 ### Verification
 
-- [ ] The manifest check passes with every tracked asset accounted for.
-- [ ] The user reviews and signs off on the classifications, especially anything marked "unknown".
+- [x] The manifest check passes with every tracked asset accounted for.
+- [x] The user reviews and signs off on the classifications, especially anything marked "unknown". (Approved 2026-12-11.)
 
 ## Phase 2: Name selection
 
 ### Tasks
 
-- [ ] Task 2.1: Draw up a shortlist of 5–10 names. Criteria: easy to say, describes burning or discs, and not confusable with InfraRecorder, ImgBurn, Brasero, K3b, Xfburn or Nero.
-- [ ] Task 2.2: Run the conflict check on each candidate (see the acceptance criteria) and record the results in a table.
-- [ ] Task 2.3: The user chooses the name. Record it and the reasons in `product.md`.
+- [x] Task 2.1: Draw up a shortlist of 5–10 names. Criteria: easy to say, describes burning or discs, and not confusable with InfraRecorder, ImgBurn, Brasero, K3b, Xfburn or Nero.
+- [x] Task 2.2: Run the conflict check on each candidate (see the acceptance criteria) and record the results in a table.
+- [x] Task 2.3: The user chooses the name. Record it and the reasons in `product.md`.
 
 ### Verification
 
-- [ ] The user signs off on the chosen name.
+- [x] The user signs off on the chosen name. (Burnish, approved 2026-12-11.)
 
 ## Phase 3: Placeholder replacement
 
 ### Tasks
 
-- [ ] Task 3.1: Write tests for the placeholder generator: the output's format, dimensions, color depth and strip frame count match the input.
-- [ ] Task 3.2: Build the generator in `tools/`.
-- [ ] Task 3.3: Generate placeholders for every asset marked "replace", overwrite the originals, and update `ASSETS.md` (CC0, generated).
-- [ ] Task 3.4: Extend the manifest check so it fails if any file in a restricted class is still present.
+- [x] Task 3.1: Write tests for the placeholder generator: the output's format, dimensions, color depth and strip frame count match the input.
+- [x] Task 3.2: Build the generator in `tools/`.
+- [x] Task 3.3: Generate placeholders for every asset marked "replace", overwrite the originals, and update `ASSETS.md` (CC0, generated).
+- [x] Task 3.4: Extend the manifest check so it fails if any file in a restricted class is still present.
 
 ### Verification
 
-- [ ] The manifest check passes and finds no restricted assets.
-- [ ] A metadata comparison shows every replaced file matches its original's format and dimensions.
-- [ ] Optional: the old solution builds on Windows.
+- [x] The manifest check passes and finds no restricted assets.
+- [x] A metadata comparison shows every replaced file matches its original's format and dimensions. (67 of 67 against `9bee9b8^`, frame counts included.)
+- [ ] Optional: the old solution builds on Windows. (Not run: no Windows host. The NSIS script still lists the removed `.chm` files.)
 
 ## Phase 4: Repository branding and notices
 
 ### Tasks
 
-- [ ] Task 4.1: Write the root `README.md`: new name, fork status, credits, licensing summary, and pointers to `ASSETS.md` and the original `readme.txt`.
-- [ ] Task 4.2: Decide how modified files are marked under GPLv3 section 5(a), and add it to `code_styleguides/cpp.md`.
-- [ ] Task 4.3: Update the name in `CLAUDE.md`, `conductor/index.md` and `product.md`.
-- [ ] Task 4.4 (optional, needs the user's confirmation): rename the GitHub repository and update the description.
+- [x] Task 4.1: Write the root `README.md`: new name, fork status, credits, licensing summary, and pointers to `ASSETS.md` and the original `readme.txt`.
+- [x] Task 4.2: Decide how modified files are marked under GPLv3 section 5(a), and add it to `code_styleguides/cpp.md`.
+- [x] Task 4.3: Update the name in `CLAUDE.md`, `conductor/index.md` and `product.md`.
+- [x] Task 4.4 (optional, confirmed by the user 2026-12-11): rename the GitHub repository and update the description. (Now `csparker247/burnish`; the old URL redirects.)
 
 ### Verification
 
-- [ ] The user reviews the README and notices.
+- [x] The user reviews the README and notices. (Approved 2026-12-11, with the moved-code attribution rule added.)
 
 ## Final verification
 
-- [ ] All acceptance criteria are met.
-- [ ] The manifest check passes.
-- [ ] The documentation is updated.
-- [ ] Ready for review.
+- [x] All acceptance criteria are met.
+- [x] The manifest check passes.
+- [x] The documentation is updated.
+- [x] Ready for review.
 
 ---
 

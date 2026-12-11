@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-InfraRecorder is a Windows CD/DVD burning application written in C++ (2006–2012), built with WTL/ATL. It is a Windows-only Visual Studio project, so nothing here builds or runs on macOS or Linux. On those hosts, limit work to reading and editing source; you cannot compile or test the changes.
+This repository is **Burnish**, a cross-platform fork of InfraRecorder; plans and decisions live in `conductor/`. The code is still InfraRecorder's and keeps that name: a Windows CD/DVD burning application written in C++ (2006–2012), built with WTL/ATL. It is a Windows-only Visual Studio project, so nothing here builds or runs on macOS or Linux. On those hosts, limit work to reading and editing source; you cannot compile or test the changes.
 
 ## Building
 
@@ -24,6 +24,7 @@ InfraRecorder is a Windows CD/DVD burning application written in C++ (2006–201
 - `src/tests` uses CxxTest. A pre-build step generates `test.cc` (gitignored) from the suite headers: `perl -w "c:\program files\cxxtest\cxxtestgen.pl" --error-printer -o test.cc codec.hh`. To add a suite, add its header to that command in both test project files.
 - The only suite, `codec.hh`, round-trips the audio files in `src/tests/data/audio` through each codec and checks the CRCs.
 - Build and run the `tests` project in the solution. There is no way to run a single test other than editing the suite.
+- `tools/` holds the Python asset tools (inventory, Tango comparison, placeholder generator, manifest check). Their tests run on any OS: `uv run --project tools pytest`.
 
 ## Architecture
 
@@ -49,4 +50,5 @@ InfraRecorder is a Windows CD/DVD burning application written in C++ (2006–201
 
 - Source files use `.cc`/`.hh`, CRLF line endings, 4-space indentation, `#pragma once`, and a GPLv3 header block. Classes are `C`-prefixed with Hungarian-notation members (`m_bFoo`, `szBar`).
 - Each project has a precompiled header (`stdafx.hh`/`stdafx.cc`).
-- Graphics are not covered by the GPL (see `readme.txt`). Do not reuse the logo or the non-Tango artwork in derivative work.
+- Every non-code file has a row in `ASSETS.md` giving its license class. When you add, replace or remove one, update its row in the same commit and run `uv run --project tools asset-check`. New artwork needs a license that allows use in derivative software.
+- When a commit changes inherited source code or moves it into another file, apply the copyright header rules in `conductor/code_styleguides/cpp.md` ("Modified by" and "Based on" lines, GPLv3 section 5(a)).
