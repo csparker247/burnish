@@ -42,3 +42,13 @@
 - **ckCore / ckFileSystem / ckMMC** (Christian Kindahl, kindahl.com). These aren't vendored; the build finds them through `CKROOTDIR`, `CKCOREDIR`, `CKFILESYSTEMDIR` and `CKMMCDIR`. Check their availability, license and non-Windows support before relying on them.
 - **cdrtools.** Its CDDL/GPL licensing has been disputed for years, and Linux distributions mostly ship the cdrkit fork or libburn instead. The fork should not need bundled cdrtools binaries.
 - **smoke** (`dep/smoke`). A cosmetic "smoke" visual effect during erasing. Candidate for removal.
+
+## Repository tooling
+
+Python scripts in `tools/`, run with `uv run --project tools <command>`. They are development tools only and are not shipped.
+
+| Dependency | Use | License |
+| --- | --- | --- |
+| Pillow | Reading and writing images for the asset audit and placeholders | MIT-CMU (HPND) |
+| pytest | Tests for `tools/` | MIT |
+| hatchling | Build backend for the `tools/` package | MIT |
