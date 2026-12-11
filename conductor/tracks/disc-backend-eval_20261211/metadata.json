@@ -2,15 +2,27 @@
   "id": "disc-backend-eval_20261211",
   "title": "Disc back-end evaluation",
   "type": "chore",
-  "status": "pending",
+  "status": "in_progress",
   "created": "2026-12-11T00:00:00Z",
   "updated": "2026-12-11T00:00:00Z",
+  "current_phase": 3,
+  "current_task": "3.1",
   "phases": {
     "total": 4,
-    "completed": 0
+    "completed": 2
   },
   "tasks": {
     "total": 16,
-    "completed": 0
-  }
+    "completed": 8
+  },
+  "commits": [
+    "e239255: Listed the operations and options of the old disc back end.",
+    "c3146b5: Wrote the requirements matrix for the disc back end.",
+    "2b751ae: Added the ckCore, ckFileSystem and ckMMC fact sheet to the disc back-end research.",
+    "490d688: Added the fact sheet for writing our own MMC layer to the disc back-end research.",
+    "700fa8c: Added the fact sheet for native platform APIs to the disc back-end research.",
+    "7cb2bd8: Added the libburn, libisofs and libisoburn fact sheet to the disc back-end research.",
+    "87831ca: Added the CLI tools fact sheet to the disc back-end research.",
+    "b2dc134: Scored the disc back-end candidates and proposed what to prototype."
+  ]
 }

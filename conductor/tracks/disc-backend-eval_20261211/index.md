@@ -1,7 +1,7 @@
 # Track: Disc back-end evaluation
 
 **ID:** disc-backend-eval_20261211
-**Status:** Pending
+**Status:** In Progress
 
 ## Documents
 
@@ -10,8 +10,8 @@
 
 ## Progress
 
-- Phases: 0/4 complete
-- Tasks: 0/16 complete
+- Phases: 2/4 complete
+- Tasks: 8/16 complete
 
 ## Quick Links
 

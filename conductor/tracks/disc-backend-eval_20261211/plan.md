@@ -3,7 +3,7 @@
 **Track ID:** disc-backend-eval_20261211
 **Spec:** [spec.md](./spec.md)
 **Created:** 2026-12-11
-**Status:** [ ] Not Started
+**Status:** [~] In Progress
 
 ## Overview
 
@@ -13,37 +13,39 @@ Gather requirements from the old code, research the candidates from primary sour
 
 ### Tasks
 
-- [ ] Task 1.1: List the operations and options in `CCore`, `CCore2` and the ckFileSystem usage (`src/app/core`, and the project and compilation code in `src/app`).
-- [ ] Task 1.2: Write the requirements matrix in `docs/research/disc-backend.md`. Tag each item as must-have for parity, nice-to-have, or droppable.
+- [x] Task 1.1: List the operations and options in `CCore`, `CCore2` and the ckFileSystem usage (`src/app/core`, and the project and compilation code in `src/app`).
+- [x] Task 1.2: Write the requirements matrix in `docs/research/disc-backend.md`. Tag each item as must-have for parity, nice-to-have, or droppable.
 
 ### Verification
 
-- [ ] The user reviews the matrix and its priorities.
+- [x] The user reviews the matrix and its priorities. (Approved 2026-12-11.)
 
 ## Phase 2: Candidate research
 
 ### Tasks
 
-- [ ] Task 2.1: Fact sheet for ckMMC, ckFileSystem and ckCore. Find the source, license, platforms and most recent activity.
-- [ ] Task 2.2: Fact sheet for libburn, libisofs and libisoburn.
-- [ ] Task 2.3: Fact sheet for the native APIs on each platform (IMAPI2, DiscRecording) and how they'd sit behind one interface.
-- [ ] Task 2.4: Fact sheet for the CLI tools (cdrtools or schilytools, cdrdao, xorriso).
-- [ ] Task 2.5: Fact sheet for writing our own MMC layer (SG_IO, SPTI, IOKit).
-- [ ] Task 2.6: Score every candidate against the requirements matrix, and choose one or two to prototype.
+- [x] Task 2.1: Fact sheet for ckMMC, ckFileSystem and ckCore. Find the source, license, platforms and most recent activity.
+- [x] Task 2.2: Fact sheet for libburn, libisofs and libisoburn.
+- [x] Task 2.3: Fact sheet for the native APIs on each platform (IMAPI2, DiscRecording) and how they'd sit behind one interface.
+- [x] Task 2.4: Fact sheet for the CLI tools (cdrtools or schilytools, cdrdao, xorriso).
+- [x] Task 2.5: Fact sheet for writing our own MMC layer (SG_IO, SPTI, IOKit).
+- [x] Task 2.6: Score every candidate against the requirements matrix, and choose one or two to prototype.
 
 ### Verification
 
-- [ ] Every fact sheet cites primary sources.
-- [ ] The user agrees on which candidates to prototype.
+- [x] Every fact sheet cites primary sources.
+- [x] The user agrees on which candidates to prototype. (Approved 2026-12-11: libburnia linked in-process for 3.1, xorriso `-pkt_output` for 3.2, probes aimed at option (f). No optical drive is available, so drive tests are deferred.)
 
 ## Phase 3: Prototypes and probes
 
 ### Tasks
 
-- [ ] Task 3.1: Linux prototype for the first candidate: list drives, show media info, write an ISO to a virtual target, and blank.
+- [~] Task 3.1: Linux prototype for the first candidate: list drives, show media info, write an ISO to a virtual target, and blank.
 - [ ] Task 3.2: Linux prototype for the second candidate, if one was chosen.
 - [ ] Task 3.3: macOS probe: test whether exclusive drive access is possible, and whether DiscRecording can do the matrix's must-have items.
+  - As a standard user, try the DiskArbitration unmount and claim, then MMC user client → SCSITask interface → `ObtainExclusiveAccess` sequence from the OpenBurningSuite note in research section 3.5.
 - [ ] Task 3.4: Windows probe: a minimal check of IMAPI2 or SPTI drive enumeration and media info.
+  - As a standard (non-admin) user, send BLANK through SPTI to a drive with a mounted disc, with and without locking and dismounting the volume first (see the OpenBurningSuite note in research section 3.5).
 - [ ] Task 3.5: Record the findings in `docs/research/disc-backend.md`.
 
 ### Verification
