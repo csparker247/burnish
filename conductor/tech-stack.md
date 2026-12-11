@@ -23,7 +23,7 @@
 
 | Area | Decision | Status |
 | --- | --- | --- |
-| Language | C++20 | Decided |
+| Language | C++23 (moved from C++20 on 2026-12-11, for `std::expected` among others) | Decided |
 | Build | CMake (3.25+) with presets; dependencies through the system package manager or vcpkg | Decided |
 | Windows toolchain | MinGW-w64 (Qt's MinGW kit), because libburnia needs POSIX threads and other POSIX calls | Proposed in ADR 0001 |
 | GUI | Qt 6 Widgets | Decided |

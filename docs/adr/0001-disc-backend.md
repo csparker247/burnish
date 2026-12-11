@@ -12,7 +12,7 @@ InfraRecorder has two Windows-only back ends:
 - **`CCore`** runs cdrtools and parses its console output.
 - **`CCore2`** sends MMC commands through ckMMC.
 
-ckFileSystem builds the images. Burnish must run on Linux, then Windows, then macOS, as a Qt 6 and C++20 app, without root or administrator rights.
+ckFileSystem builds the images. Burnish must run on Linux, then Windows, then macOS, as a Qt 6 and C++23 app, without root or administrator rights.
 
 The requirements matrix (research section 2) lists the operations the new back end must cover. The ones that decide this choice are:
 
@@ -96,7 +96,7 @@ This is the shape of the portable disc library (`burnish::disc`), not its final 
 - **Exclusive access belongs to `Drive`.** Opening a drive unmounts, claims and grabs it, and the destructor gives it back, so a failed job can't leave the drive held (X-7).
 - **Images are built outside the back end.** libisofs and the UDF writer produce a `DataSource`, and the back end only writes bytes. The same images then work with IMAPI2 or DiscRecording if a fallback is ever needed.
 - **Limits are reported, not hidden.** `Capabilities` reports what the back end can't do (mixed-mode SAO, cancelling a blank, sense data), so the UI can disable those choices.
-- **Errors are values.** `Error` keeps a portable kind for the UI, plus whatever detail the back end has (sense data, its own code, the OS error) for the log. `Result<T>` is `std::expected<T, Error>`. The C++ style guide asks for `std::expected`, but that type is C++23 and the project targets C++20, so until the standard moves we use a small stand-in with the same interface, or `tl::expected`.
+- **Errors are values.** `Error` keeps a portable kind for the UI, plus whatever detail the back end has (sense data, its own code, the OS error) for the log. `Result<T>` is `std::expected<T, Error>`, as the C++ style guide asks.
 - **Virtual targets are ordinary drives.** `open("stdio:/tmp/a.iso")` returns a `Drive`, so tests use the same code path as real burns (X-9).
 
 ```cpp
@@ -105,6 +105,7 @@ This is the shape of the portable disc library (`burnish::disc`), not its final 
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <expected>
 #include <memory>
 #include <optional>
 #include <span>
@@ -112,8 +113,6 @@ This is the shape of the portable disc library (`burnish::disc`), not its final 
 #include <string_view>
 #include <variant>
 #include <vector>
-
-#include "result.hpp" // Result<T> = expected<T, Error> (see the note above)
 
 namespace burnish::disc {
 
@@ -144,6 +143,9 @@ struct Error {
     std::optional<std::int64_t> backend_code; // e.g. libburn 0x20130, an HRESULT
     int os_error = 0;                         // errno or Win32 error
 };
+
+template <class T>
+using Result = std::expected<T, Error>;
 
 // ---- Drives and media ---------------------------------------------------
 
