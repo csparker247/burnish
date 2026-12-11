@@ -52,15 +52,15 @@ Gather requirements from the old code, research the candidates from primary sour
 
 ### Verification
 
-- [x] The prototypes run, with output recorded in the research notes. Tests on hardware are noted where they happened (none ran; section 4.5 lists them).
+- [x] The prototypes run, with output recorded in the research notes. Tests on hardware are noted where they happened (none ran; section 4.5 lists them). (Approved 2026-12-11.)
 
 ## Phase 4: Decision
 
 ### Tasks
 
-- [ ] Task 4.1: Write `docs/adr/0001-disc-backend.md`: context, options, decision, consequences and risks.
-- [ ] Task 4.2: Sketch the portable disc-library interface in the ADR.
-- [ ] Task 4.3: Update `tech-stack.md` (disc I/O and base-library rows).
+- [x] Task 4.1: Write `docs/adr/0001-disc-backend.md`: context, options, decision, consequences and risks.
+- [x] Task 4.2: Sketch the portable disc-library interface in the ADR.
+- [x] Task 4.3: Update `tech-stack.md` (disc I/O and base-library rows).
 
 ### Verification
 
