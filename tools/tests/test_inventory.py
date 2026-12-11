@@ -23,6 +23,8 @@ from assettools.inventory import draft_manifest, is_asset, list_assets
         ("README.md", False),
         ("conductor/product.md", False),
         ("tools/assettools/inventory.py", False),
+        ("prototypes/disc-backend/libburn/Dockerfile", False),
+        ("prototypes/disc-backend/libburn/run.sh", False),
     ],
 )
 def test_is_asset(path, expected):
